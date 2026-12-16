@@ -1,2 +1,8 @@
 __pycache__/
 *.pyc
+
+.env
+.runs/
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/

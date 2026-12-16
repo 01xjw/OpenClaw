@@ -77,7 +77,7 @@ class TypingSession:
         """Seconds since the first keystroke (0 if not started yet)."""
         if self.start_time is None:
             return 0.0
-        end = self.end_time or time.monotonic()
+        end = self.end_time or time.perf_counter()
         return end - self.start_time
 
     @property
@@ -100,7 +100,7 @@ class TypingSession:
         if key == readchar.key.ESC or key == "\x1b":
             self.aborted = True
             if self.end_time is None:
-                self.end_time = time.monotonic()
+                self.end_time = time.perf_counter()
             return True
 
         # Ctrl-C → hard quit (re-raise so the process exits cleanly)
@@ -114,7 +114,7 @@ class TypingSession:
             readchar.key.BACKSPACE,
             "\x7f",
         ):
-            self.start_time = time.monotonic()
+            self.start_time = time.perf_counter()
 
         # Backspace — \x7f (DEL) is what most terminals send for backspace
         if key in (readchar.key.BACKSPACE, "\x7f"):
@@ -129,13 +129,13 @@ class TypingSession:
                 self.typed.append(key)
 
             if self.is_complete:
-                self.end_time = time.monotonic()
+                self.end_time = time.perf_counter()
                 return True
 
         # Check time limit (evaluated after processing the key)
         if self.time_expired:
             if self.end_time is None:
-                self.end_time = time.monotonic()
+                self.end_time = time.perf_counter()
             return True
 
         return False

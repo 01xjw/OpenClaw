@@ -1,0 +1,4 @@
+-r open_type_faster/requirements.txt
+-r catch-the-bug/requirements.txt
+rapidocr-onnxruntime==1.4.4
+nbformat>=5.10,<6
