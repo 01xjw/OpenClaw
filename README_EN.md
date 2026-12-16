@@ -4,7 +4,7 @@
 
 Use an isolated machine or disposable container. The workshop executes Python written by the model. Keep personal files and administration credentials outside the environment.
 
-1. Open [Radeon Cloud Agents](https://developer.amd.com.cn/radeon/agents) and select a Strata instance serving Qwen4. Check the deployed model ID and context length.
+1. Open [Radeon Cloud Agents](https://developer.amd.com.cn/radeon/agents). Under **Local AI → Change the model**, select **Qwen4-35B-A3B**. Reuse an existing Strata instance when possible. For a fresh lab select **Temporary workspace → 2 h → Start OpenCode**. If the site reports an active instance, preserve it and check resource usage. Confirm Strata in the deployment details or startup log. Check the actual API model ID and context length. Run inside the workspace if the endpoint is local to it.
 2. Copy `.env.example` to `.env`. Enter the HTTPS service URL ending in /v1, inference key, exact model ID and context size. Keep this file private.
 3. Build the image and open the Jupyter link printed by the container.
 

@@ -40,7 +40,12 @@ flowchart TB
 
 ## 1 · 在 Radeon Cloud 准备服务
 
-登录 [Agents](https://developer.amd.com.cn/radeon/agents)，选择或启动 Strata Qwen4，等待服务就绪。记录 OpenAI 兼容入口、访问密钥、模型 ID 和上下文长度。如果列表中没有目标模型，请先核对站点和权限。不要把平台登录凭据当作推理密钥。
+1. 登录中国站 [Agents](https://developer.amd.com.cn/radeon/agents)，在 **Local AI → Change the model** 里选择 **Qwen4-35B-A3B**。本次看到的默认选项是 Qwen3.8-Flash-Next。
+2. 有可用的 Strata 实例时优先复用。新建实验可选择 **Temporary workspace → 2 h → Start OpenCode**。临时工作区随实例删除，结束前需导出报告。
+3. 工作区就绪后，先从服务说明或启动日志核实推理引擎为 Strata，再确认运行实验的环境能访问其 OpenAI 兼容接口。页面上的模型名不能证明后端引擎，也未必等于 API 模型 ID。若接口只在工作区内可用，请在该工作区内运行实验。不要把 Agents 网页地址当作推理地址。
+4. 记录服务入口、推理密钥、模型 ID 和上下文长度。不要把平台登录凭据当作推理密钥。
+
+如果看到 “You already have an active instance”，请保留正在使用的实例，核对首页和「积分与用量」。如果两处都未显示可管理的实例，请联系平台支持核对占用状态。此时尚未进入模型验证阶段。
 
 在一次性工作环境里运行实验。测试会执行模型写入的 Python 代码，工作目录隔离无法代替操作系统沙箱。请勿挂载个人目录、云端管理凭据或 Docker 套接字。
 
